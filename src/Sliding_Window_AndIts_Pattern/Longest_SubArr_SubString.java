@@ -93,7 +93,9 @@ public class Longest_SubArr_SubString {
         int[] arr = {2,5,1,7,10};
         int K = 14;
 
-        System.out.println(longestSubArrayOfK(arr, K));
-        System.out.println(longestSubArrLength(arr, K));
+        System.out.println("Brute-force Approach: " + longestSubArrayOfK(arr, K));
+        System.out.println("Better Approach: " + longestSubArrLength(arr, K));
+        //The only difference b\w better and optimal approach is replace 2nd while() with if() when finding only longest length.
+        System.out.println("Optimal Approach: " + longestSubArrLen(arr, K));
     }
 }
