@@ -3,7 +3,7 @@ package Infosys_PQ;
 public class Sliding_Beauty {
 
     //Sliding SubArray Beauty
-    public static int[] getSubarrayBeauty(int[] arr, int k, int x){
+    public static int[] getSubArrayBeauty(int[] arr, int k, int x){
 
         int n = arr.length;
 
@@ -49,7 +49,7 @@ public class Sliding_Beauty {
         int k = 3;
         int x = 2;
 
-        int[] beauty = getSubarrayBeauty(arr, k, x);
+        int[] beauty = getSubArrayBeauty(arr, k, x);
 
         for(int num : beauty){
             System.out.print(num + ", ");
