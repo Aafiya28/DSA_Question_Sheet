@@ -62,6 +62,27 @@ public class Longest_SubString_WithoutRCh {
         return maxLen;
     }
 
+     //Sliding Window Approach: TC: 0(N), SC: O(1)
+    static int longestSubStrLen(String str){
+
+        if(str == null || str.length() == 0){
+            return -1;
+        }
+
+        int n = str.length();
+        int l = 0;
+        int r = 0;
+
+        int maxLen = 0;
+
+        while (r < n){
+
+            //to be continue...............
+        }
+
+        return maxLen;
+    }
+
     public static void main(String[] args) {
 
         String str = "cadbzabcd";
