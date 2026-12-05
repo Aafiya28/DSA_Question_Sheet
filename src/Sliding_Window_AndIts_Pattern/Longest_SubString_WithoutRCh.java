@@ -69,6 +69,9 @@ public class Longest_SubString_WithoutRCh {
             return -1;
         }
 
+        int[] lastIdx = new int[256];
+        Arrays.fill(lastIdx, -1);
+
         int n = str.length();
         int l = 0;
         int r = 0;
@@ -76,8 +79,15 @@ public class Longest_SubString_WithoutRCh {
         int maxLen = 0;
 
         while (r < n){
+            char ch = str.charAt(r);
 
-            //to be continue...............
+            if(lastIdx[ch] >= l){
+                l = lastIdx[ch]+1;
+            }
+
+            lastIdx[ch] = r;
+            maxLen = Math.max(maxLen, r-l+1);
+            r++;
         }
 
         return maxLen;
@@ -89,5 +99,7 @@ public class Longest_SubString_WithoutRCh {
 
         System.out.println(longestSubStr(str));
         System.out.println(LongestSubString(str));
+
+        System.out.println(longestSubStrLen(str));
     }
 }
