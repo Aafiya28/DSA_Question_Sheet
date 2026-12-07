@@ -10,8 +10,7 @@ public class Longest_SubString_WithoutRCh {
     static int longestSubStr(String str){
 
         if(str == null || str.length() == 0){
-            System.out.print("Invalid String ");
-            return -1;
+            return 0;
         }
 
         int maxLen = 0;
@@ -37,11 +36,11 @@ public class Longest_SubString_WithoutRCh {
         return true;
     }
 
-    //Better Approach
+    //Brute-Force Approach -- TC: O(N^2), SC:O(1)
     static int LongestSubString(String str){
 
         if(str == null || str.length() == 0){
-            return -1;
+            return 0;
         }
 
         int n = str.length();
@@ -66,7 +65,7 @@ public class Longest_SubString_WithoutRCh {
     static int longestSubStrLen(String str){
 
         if(str == null || str.length() == 0){
-            return -1;
+            return 0;
         }
 
         int[] lastIdx = new int[256];
