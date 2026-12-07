@@ -9,24 +9,24 @@ public class Maximum_Point {
         }
 
         int n = arr.length;
-        int lSum = 0;
-        int rSum = 0;
-        int maxSum = 0;
+        int leftSum = 0;
 
         for(int i=0; i<K; i++){
-            lSum += arr[i];
+            leftSum += arr[i];
         }
 
-        int rIndex = n-1;
+        int maxScore = leftSum;
+        int rightSum = 0;
+        int rightIndex = n-1;
+
         for(int i=K-1; i>=0; i--){
-            lSum -= arr[i];
-            rSum += arr[rIndex];
-            rIndex--;
+            leftSum -= arr[i];
+            rightSum += arr[rightIndex--];
 
-            maxSum = Math.max(maxSum, lSum+rSum);
+            maxScore = Math.max(maxScore, leftSum+rightSum);
         }
 
-        return maxSum;
+        return maxScore;
     }
 
     public static void main(String[] args) {
