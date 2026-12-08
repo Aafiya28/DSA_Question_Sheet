@@ -35,8 +35,9 @@ public class Constant_Window {
     public static void main(String[] args) {
 
         int[] arr = {-1,2,3,3,4,5,2};
+        int[] nums = {-2, 1, 2, 3, -1, 4,5};
         int k = 4;
 
-        System.out.println(maxSumOfKConsecutive(arr, k));
+        System.out.println(maxSumOfKConsecutive(nums, k));
     }
 }
