@@ -4,6 +4,28 @@ import java.util.HashMap;
 
 public class Longest_Substring_K_Distinct {
 
+    //Brute-force Approach -- TC: O(N^2), SC: O(256)
+    public static int kDistinctChars(int k, String s) {
+        int maxLen = 0;
+        int n = s.length();
+        HashMap<Character, Integer> mpp = new HashMap<>();
+
+        for (int i = 0; i < n; i++) {
+            mpp.clear();
+            for (int j = i; j < n; j++) {
+                char ch = s.charAt(j);
+                mpp.put(ch, mpp.getOrDefault(ch, 0) + 1);
+
+                if (mpp.size() <= k) {
+                    maxLen = Math.max(maxLen, j - i + 1);
+                } else {
+                    break;
+                }
+            }
+        }
+        return maxLen;
+    }
+
     //Better Approach -- TC: O(2N) = O(N), SC: O(K)
     static int lengthOfLongestSubstringKDist(String str, int k){
 
