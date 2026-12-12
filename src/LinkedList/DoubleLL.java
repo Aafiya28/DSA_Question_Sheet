@@ -1,9 +1,6 @@
 package LinkedList;
 
-import java.util.LinkedList;
-
 class Node {
-
     int data;
     Node next;
     Node prev;
@@ -52,8 +49,7 @@ public class DoubleLL {
 
         Node newNode = new Node(val);
         if(head == null){
-            head = newNode;
-            tail = newNode;
+            head = tail = newNode;
         }else {
             tail.next = newNode;
             newNode.prev = tail;
@@ -63,7 +59,7 @@ public class DoubleLL {
     }
 
     //Pop Node from front(starting).
-    public void pop_front(){
+    public void deleteHead(){
 
         if(head == null){
             System.out.println("Doubly LinkedList is Empty");
@@ -73,13 +69,16 @@ public class DoubleLL {
         size--;
         Node temp = head;
         head = head.next;
+
         if(head != null){
             head.prev = null;
+        }else {
+            tail = null;
         }
         temp.next = null;
     }
 
-    public void pop_back(){
+    public void deleteLast(){
 
         if(head == null){
             System.out.println("Double Linked List is Empty");
@@ -156,10 +155,10 @@ public class DoubleLL {
         dll.push_back(5);
         dll.print();
 
-        dll.pop_front();
+        dll.deleteHead();
         dll.print();
 
-        dll.pop_back();
+        dll.deleteLast();
         dll.print();
 
         System.out.println("Size of Doubly LL: " +  dll.getSize());
