@@ -43,7 +43,6 @@ public class Nice_SubArray {
 
         int result = niceSubArr(arr, k);
         System.out.println("Number of nice subarrays: " + result);
-//        niceSubArr(arr, k);
 
     }
 }
