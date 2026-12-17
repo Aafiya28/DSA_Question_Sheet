@@ -20,7 +20,6 @@ public class Jump_Game {
                 return true;
             }
         }
-
         return true;
     }
 
