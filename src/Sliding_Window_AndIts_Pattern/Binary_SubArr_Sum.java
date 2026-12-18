@@ -38,6 +38,7 @@ public class Binary_SubArr_Sum {
         return getCountOfSumK(nums, goal) - getCountOfSumK(nums, goal - 1);
     }
 
+    //Sliding Window Approach Part
     private static int getCountOfSumK(int[] nums, int goal) {
         if (goal < 0) {
             return 0;
