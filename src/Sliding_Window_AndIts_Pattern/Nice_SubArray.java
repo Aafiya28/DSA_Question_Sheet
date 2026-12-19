@@ -1,5 +1,7 @@
 package Sliding_Window_AndIts_Pattern;
 
+import java.util.HashMap;
+
 public class Nice_SubArray {
 
     //Brute Force Approach -- Time: O(n^2), Space: O(1)
@@ -23,6 +25,27 @@ public class Nice_SubArray {
         return count;
     }
 
+    //Better Approach -- TC: O(N^2), SC: O(N);
+    static int numberOfSubArray(int[] nums, int k) {
+        HashMap<Integer, Integer> prefixCount = new HashMap<>();
+        prefixCount.put(0, 1); // Base case: 0 odd numbers seen once
+
+        int oddCount = 0;
+        int result = 0;
+
+        for (int num : nums) {
+            oddCount += (num & 1); // Adds 1 if odd, 0 if even
+
+            if (prefixCount.containsKey(oddCount - k)) {
+                result += prefixCount.get(oddCount - k);
+            }
+
+            prefixCount.put(oddCount, prefixCount.getOrDefault(oddCount, 0) + 1);
+        }
+        return result;
+    }
+
+   //Optimal Approach -- TC: O(N), SC: O(1)
     static int niceSubArr(int[] arr, int k){
 
         return countAtMost(arr, k) - countAtMost(arr, k-1);
@@ -65,6 +88,7 @@ public class Nice_SubArray {
         int result = niceSubArr(arr, k);
         System.out.println("Number of nice subarrays: " + result);
 
+        System.out.println(numberOfSubArrays(arr, k));
         System.out.println(numberOfSubArrays(arr, k));
     }
 }
