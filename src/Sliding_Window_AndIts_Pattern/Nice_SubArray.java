@@ -2,6 +2,27 @@ package Sliding_Window_AndIts_Pattern;
 
 public class Nice_SubArray {
 
+    //Brute Force Approach -- Time: O(n^2), Space: O(1)
+    static int numberOfSubArrays(int[] nums, int k) {
+        int count = 0;
+        int n = nums.length;
+
+        for (int i = 0; i < n; i++) {
+            int oddCount = 0;
+            for (int j = i; j < n; j++) {
+                if (nums[j] % 2 != 0) {
+                    oddCount++;
+                }
+                if (oddCount == k) {
+                    count++;
+                } else if (oddCount > k) {
+                    break; // No point expanding further
+                }
+            }
+        }
+        return count;
+    }
+
     static int niceSubArr(int[] arr, int k){
 
         return countAtMost(arr, k) - countAtMost(arr, k-1);
@@ -44,5 +65,6 @@ public class Nice_SubArray {
         int result = niceSubArr(arr, k);
         System.out.println("Number of nice subarrays: " + result);
 
+        System.out.println(numberOfSubArrays(arr, k));
     }
 }
