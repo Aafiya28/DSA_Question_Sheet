@@ -1,6 +1,6 @@
 package Sliding_Window_AndIts_Pattern;
 
-public class Constant_Window {
+public class L1_Constant_Window {
 
     static long maxSumOfKConsecutive(int[] arr, int k){
 

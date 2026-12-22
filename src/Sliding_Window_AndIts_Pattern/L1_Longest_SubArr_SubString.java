@@ -1,6 +1,6 @@
 package Sliding_Window_AndIts_Pattern;
 
-public class Longest_SubArr_SubString {
+public class L1_Longest_SubArr_SubString {
 
     //Longest SubArray/ SubString Length where (sum <= k)
 
