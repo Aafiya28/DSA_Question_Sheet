@@ -1,6 +1,6 @@
 package Sliding_Window_AndIts_Pattern;
 
-public class Maximum_Point {
+public class L2_Maximum_Point {
 
     static int maxPoint(int[] arr, int K){
 
