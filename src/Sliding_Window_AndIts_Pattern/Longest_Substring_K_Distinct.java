@@ -4,16 +4,24 @@ import java.util.HashMap;
 
 public class Longest_Substring_K_Distinct {
 
-    //Brute-force Approach -- TC: O(N^2), SC: O(256)
-    public static int kDistinctChars(int k, String s) {
+    //Brute-force Approach -- TC: O(N^2), SC: O(k)
+     static int kDistinctChars(String str, int k) {
+
+        if(str == null || str.isEmpty() || k <= 0){
+            return 0;
+        }
+
+        if(k >= str.length()){
+            return str.length();
+        }
         int maxLen = 0;
-        int n = s.length();
+        int n = str.length();
         HashMap<Character, Integer> mpp = new HashMap<>();
 
         for (int i = 0; i < n; i++) {
             mpp.clear();
             for (int j = i; j < n; j++) {
-                char ch = s.charAt(j);
+                char ch = str.charAt(j);
                 mpp.put(ch, mpp.getOrDefault(ch, 0) + 1);
 
                 if (mpp.size() <= k) {
@@ -31,6 +39,10 @@ public class Longest_Substring_K_Distinct {
 
         if(str == null || str.isEmpty() || k <= 0){
             return 0;
+        }
+
+        if(k >= str.length()){
+            return str.length();
         }
 
         int n = str.length();
@@ -52,9 +64,7 @@ public class Longest_Substring_K_Distinct {
                 l++;
             }
 
-            if(map.size() <= k){
-                maxLen = Math.max(maxLen, r-l+1);
-            }
+            maxLen = Math.max(maxLen, r-l+1);
             r++;
         }
 
@@ -66,6 +76,10 @@ public class Longest_Substring_K_Distinct {
 
         if(str == null || str.isEmpty() || k <= 0){
             return 0;
+        }
+
+        if(k > str.length()){
+            return str.length();
         }
 
         int n = str.length();
@@ -98,9 +112,10 @@ public class Longest_Substring_K_Distinct {
 
     public static void main(String[] args) {
 
-        String str = "eceba";
+        String str = "aaabbccd";
         int k = 2;
 
+        System.out.println(kDistinctChars(str, k));
         System.out.println(lengthOfLongestSubstringKDist(str, k));
         System.out.println(lengthOfLongestSubstringKDistinct(str, k));
     }
