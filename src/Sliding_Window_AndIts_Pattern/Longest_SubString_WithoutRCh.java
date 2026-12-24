@@ -13,9 +13,10 @@ public class Longest_SubString_WithoutRCh {
             return 0;
         }
 
+        int n = str.length();
         int maxLen = 0;
-        for(int i=0; i<str.length(); i++){
-            for(int j=0; j<str.length(); j++){
+        for(int i=0; i<n; i++){
+            for(int j=1; j<n; j++){
                 if(allUnique(str, i, j)){
                     maxLen = Math.max(maxLen, j-i+1);
                 }
@@ -39,7 +40,7 @@ public class Longest_SubString_WithoutRCh {
     //Brute-Force Approach -- TC: O(N^2), SC:O(1)
     static int LongestSubString(String str){
 
-        if(str == null || str.length() == 0){
+        if(str == null || str.isEmpty()){
             return 0;
         }
 
@@ -50,7 +51,7 @@ public class Longest_SubString_WithoutRCh {
             boolean[] seen = new boolean[256];
             for(int j=i; j<n; j++){
                 char c = str.charAt(j);
-                if(seen[c] == true){
+                if(seen[c]){
                     break;
                 }
 
@@ -64,7 +65,7 @@ public class Longest_SubString_WithoutRCh {
      //Sliding Window Approach: TC: 0(N), SC: O(1)
     static int longestSubStrLen(String str){
 
-        if(str == null || str.length() == 0){
+        if(str == null || str.isEmpty()){
             return 0;
         }
 
