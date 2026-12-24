@@ -5,22 +5,20 @@ import java.util.Arrays;
 public class Shortest_Job_First {
 
     //Shortest Job First (SJF) Algorithm
-    static long shorstestJobFirst(int[] arr){
+    static long shortestJobFirst(int[] arr){
 
         if(arr == null || arr.length == 0){
             System.out.println(0);
         }
 
-        int n = arr.length;
-        int waitingTime = 0;
-
         Arrays.sort(arr);
-        for(int i=0; i<n; i++){
+        int n = arr.length;
+        long waitingTime = 0;
+        long brustTime = 0;
 
-            for(int j=0; j<i; j++){
-                waitingTime += arr[j];
-                //to be continue
-            }
+        for(int i=0; i<n-1; i++){
+            brustTime += arr[i];
+            waitingTime += brustTime;
         }
 
         return waitingTime/n;
@@ -30,6 +28,6 @@ public class Shortest_Job_First {
 
         int[] arr = {4,7,1,2,3};
 
-        System.out.println(shorstestJobFirst(arr));;
+        System.out.println(shortestJobFirst(arr)); // Expected Output: 4 (20/5)
     }
 }
