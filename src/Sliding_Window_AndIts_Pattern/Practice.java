@@ -26,7 +26,6 @@ public class Practice {
     }
 
     static int kDistinctChar(String s, int k) {
-        //your code goes here
 
         if(s == null || s.isEmpty() || k <= 0){
             return 0;
@@ -66,6 +65,41 @@ public class Practice {
         return maxLen;
     }
 
+    static int totalFruits(int[] fruits) {
+
+        if(fruits == null || fruits.length == 0){
+            return 0;
+        }
+
+        int n = fruits.length;
+
+        HashMap<Integer, Integer> map = new HashMap<>();
+
+        int l = 0;
+        int r = 0;
+        int maxFruite = 0;
+
+
+        while(r < n){
+            map.put(fruits[r], map.getOrDefault(fruits[r], 0)+1);
+
+            if(map.size() > 2){
+                int leftFruite = fruits[l];
+                map.put(leftFruite, map.get(leftFruite) - 1);
+                if(map.get(leftFruite) == 0){
+                    map.remove(leftFruite);
+                }
+                l++;
+            }
+
+            if(map.size() <= 2){
+                maxFruite = Math.max(maxFruite,  r-l+1);
+            }
+            r++;
+        }
+        return maxFruite;
+    }
+
     public static void main(String[] args) {
 
         String str = "cadbzabcd";
@@ -74,5 +108,8 @@ public class Practice {
         String s = "aababbcaacc";
         int k = 2;
         System.out.println("The longest substring with at most " + k +" distinct characters length is: " + kDistinctChar(s, k));
+
+        int[] fruits = {1,2,1};
+        System.out.println("Fruit Into Baskets " + totalFruits(fruits));
     }
 }
