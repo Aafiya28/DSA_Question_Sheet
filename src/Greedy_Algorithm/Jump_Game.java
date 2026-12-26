@@ -3,22 +3,19 @@ package Greedy_Algorithm;
 public class Jump_Game {
 
     public boolean canJump(int[] nums) {
+
+        if(nums == null || nums.length == 0){
+            return false;
+        }
+
         int maxIndex = 0;
         int n = nums.length;
 
-        for (int i = 0; i < n; i++) {
-            // If the current index is beyond the furthest reachable index, we can't reach it
+        for (int i=0; i<n; i++) {
             if (i > maxIndex) {
                 return false;
             }
-
-            // Update the furthest index we can reach from here
             maxIndex = Math.max(maxIndex, i + nums[i]);
-
-            // Optional early exit: if we can already reach or pass the last index
-            if (maxIndex >= n - 1) {
-                return true;
-            }
         }
         return true;
     }
