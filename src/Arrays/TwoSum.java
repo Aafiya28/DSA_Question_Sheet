@@ -21,7 +21,7 @@ public class TwoSum {
         return new int[] {-1, -1};
     }
 
-    //Optimal Approach - TC: O(N) * SC: O(N).
+    //Better Approach - TC: O(N) * SC: O(N).
     /* HashMap (Single Pass) Standard Two Sum (unsorted array, must return original indices).*/
     static int[] twoSum(int[] arr, int target){
 
@@ -43,7 +43,7 @@ public class TwoSum {
         return new int[]{-1,-1};
     }
 
-    /* Better Approach : Sorting + Two Pointers - TC: O(N log N) * SC: O(1) (or O(N) if preserving indices)
+    /* Optimal Approach : Sorting + Two Pointers - TC: O(N log N) * SC: O(1) (or O(N) if preserving indices)
     Input is already sorted (O(N) time) or only need true/false. */
     static int[] getTwo_Sum(int[] arr, int target){
 
