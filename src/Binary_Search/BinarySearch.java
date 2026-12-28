@@ -28,7 +28,7 @@ public class BinarySearch {
         return -1;
     }
 
-    //Recursive Method ---
+    //Recursive Method --- TC: O(log n), SC: O(log n)
     static int binarySearchByRec(int[] nums, int start, int end, int target){
 
         if(start > end){
