@@ -12,9 +12,7 @@ public class UpperBound {
         int ans=0;
 
         while (low <= high){
-
-            int mid = (low + high)/2;
-
+            int mid = low + (high - low)/2;
             if(arr[mid] > x){
                 ans=mid;
                 high=mid-1;
