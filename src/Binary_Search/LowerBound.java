@@ -24,6 +24,10 @@ public class LowerBound {
 
     //Better Approach (Recursive Method) --- TC: O(log n), SC: O(log n);
     static int lowerBoundRecursive(int[] arr, int target) {
+        if(arr == null || arr.length == 0){
+            return 0;
+        }
+
         return helper(arr, target, 0, arr.length - 1, arr.length);
     }
 
