@@ -75,7 +75,6 @@ public class LowerBound {
 
         System.out.println("By Brute-force Approach (Linear Method) : " + lb_linerMethod(arr,target));
         System.out.println("By Better Approach (Recursive Method) : " + lowerBoundRecursive(arr, target));
-        int result = lower_Bound_Search(arr, target);
-        System.out.println("By Iterative Binary Search: " + lower_Bound_Search(arr, target));
+        System.out.println("By Optimal Approach (Iterative Method) : " + lower_Bound_Search(arr, target));
     }
 }
