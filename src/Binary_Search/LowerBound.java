@@ -3,7 +3,50 @@ package Binary_Search;
 public class LowerBound {
 
     //Lower Bound of X : array[idx] >= X
-    static int lbSearch(int[] arr, int target){
+
+    //Brute-force Approach ( Linear Method) --- TC: O(n), SC: O(1);
+    static int lb_linerMethod(int[] arr, int target){
+
+        if(arr == null || arr.length == 0){
+            return 0;
+        }
+
+        int n = arr.length;
+
+        for(int i=0; i<n; i++){
+            if(arr[i] >= target){
+                return i;
+            }
+        }
+
+        return n;
+    }
+
+    //Better Approach (Recursive Method) --- TC: O(log n), SC: O(log n);
+    static int lowerBoundRecursive(int[] arr, int target) {
+        return helper(arr, target, 0, arr.length - 1, arr.length);
+    }
+
+    private static int helper(int[] arr, int target, int low, int high, int ans) {
+        if (low > high) {
+            return ans;
+        }
+
+        int mid = low + (high - low) / 2;
+
+        if (arr[mid] >= target) {
+            return helper(arr, target, low, mid - 1, mid);
+        } else {
+            return helper(arr, target, mid + 1, high, ans);
+        }
+    }
+
+    //Optimal Solution (Iterative Binary Search) --- TC: O(log n), SC: O(1);
+    static int lower_Bound_Search(int[] arr, int target){
+
+        if(arr == null || arr.length == 0){
+            return 0;
+        }
 
         int n = arr.length;
 
@@ -30,8 +73,9 @@ public class LowerBound {
         int[] arr = {1,3,4,5,6,7,8,9};
         int target = 18;
 
-        int result = lbSearch(arr, target);
-
-        System.out.println(result);
+        System.out.println("By Brute-force Approach (Linear Method) : " + lb_linerMethod(arr,target));
+        System.out.println("By Better Approach (Recursive Method) : " + lowerBoundRecursive(arr, target));
+        int result = lower_Bound_Search(arr, target);
+        System.out.println("By Iterative Binary Search: " + lower_Bound_Search(arr, target));
     }
 }
