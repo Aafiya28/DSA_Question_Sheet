@@ -83,7 +83,10 @@ public class Floor_and_Ceil {
         int[] nums = {3,4,4,7,8,10};
         int x = 5;
 
-        int[] result1 = getFloor_Ceil_L(nums, x);
+        int[] arr = {8,8,8,8};
+        int a = 8;
+
+        int[] result1 = getFloor_Ceil_L(arr, a);
         System.out.println("Floor & Ceil by Brute-force Approach(Linear Method): " + result1[0]  + " & " + result1[1]);
 
         int[] result2 = getFloorAndCeilR(nums, x);
