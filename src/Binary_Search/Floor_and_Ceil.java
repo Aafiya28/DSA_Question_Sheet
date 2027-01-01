@@ -92,7 +92,7 @@ public class Floor_and_Ceil {
         int[] result2 = getFloorAndCeilR(nums, x);
         System.out.println("Floor & Ceil by Better Approach(Recursive Method): " + result2[0]  + " & " + result2[1]);
 
-        int[] result = getFloor_Ceil(nums, x);
+        int[] result = getFloor_Ceil(arr, a);
         System.out.println("Floor & Ceil by Optimal Approach(Iterative Method): " + result[0]  + " & " + result[1]);
     }
 }
