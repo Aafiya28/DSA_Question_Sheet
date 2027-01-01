@@ -3,8 +3,7 @@ package Binary_Search;
 public class Floor_and_Ceil {
 
     //Brute-force Approach (Linear Method) --- TC: O(n), SC: (1);
-    static int[] getFloor_Ceil_L
-    (int[] nums, int x){
+    static int[] getFloor_Ceil_L(int[] nums, int x){
 
         if(nums == null || nums.length == 0){
             return new int[]{-1,-1};
